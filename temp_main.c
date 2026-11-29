@@ -48,6 +48,9 @@ les données seront classifié comme
 #define  anne_len 4 
 #define file_name_max_len 100
 
+
+//------------déclaration des types de donné principale
+
 //declaration des structure  pour la structure victime
 typedef enum {conducteur=1,passager=2,pieton=3}_victime_type;
 typedef enum {masculin=1,feminin=2,autre=3}_victime_genre;
@@ -103,40 +106,20 @@ typedef struct _AVL_Accident{
 }_AVL_accident;
 
 
-
+//----------- fonction utile
 
 void exit_if_null(void* p){if(!p){printf("got null pointer\n");exit(0);}}//utile après les allocations de memoire
-int abs(int a){return a * (-(a<0));}
+int abs(int a){if(a<0)return -a; return a;}
+int randint(int a,int b){if(b<=a)return a; return rand()%(b-a+1)+a;}
 
 int max(int a ,int b){if(a>b){return a;}return b;}
 int min(int a ,int b){if(a<b){return a;}return b;}
 
-int randint(int a,int b){return rand()%(b-a+1)+a;}
-
-int puissance(int base ,int exposant){
-	int signe_exposant;
-	if(exposant >= 0){
-		signe_exposant = 1;
-	}
-	else{
-		signe_exposant = -1;
-	}
-	exposant = abs(exposant);
-
-	int total = 1;
-	for(int i=0;i<exposant;i++){
-		if(signe_exposant >= 1){
-			total *= base ;
-		}
-		else{
-			total /= base ;
-		}
-	}
-	return total;
+void flush_scanf()/*ne fonctionne pas ?*/{ 
+	char c ;
+	do{}while(!scanf("%c",&c));
 }
-
-
-
+//----------- fonction pour la partie victime
 _victime* cree_victime(_victime_type type ,_victime_genre genre ,int age ,_victime_gravite gravite ,_victime_location location){
     //allocation
     _victime* p_new_victime = NULL;
@@ -174,6 +157,21 @@ _chainon_victime* ajout_liste_victime(_chainon_victime* victimes ,_victime* vict
     return p_new;
 }
 
+_chainon_victime* enleve_liste_victime(_chainon_victime* victimes ,_victime* victime){
+    if(!victimes){
+        return victimes;    
+    }
+    //recupération des donnés du victime dans le 1er chainon victime 
+    *victime = *(victimes->victime);
+    
+    //free le 1er chainon victime et renvoie le chainon victime suivant
+    _chainon_victime* p = victimes;
+    victimes = victimes->p_next;
+    free(p);
+    return victimes;
+}
+
+//----------- fonctions pour la partie vehicule
 _vehicule* cree_vehicule(int vehicule_id ,_vehicule_purpose purpose){
 	//allocation
    _vehicule* p_new_vehicule = NULL;
@@ -225,6 +223,20 @@ _chainon_vehicule* ajout_liste_vehicule(_chainon_vehicule* vehicules ,_vehicule*
     return p_new;
 }
 
+_chainon_vehicule* enleve_liste_vehicule(_chainon_vehicule* vehicules ,_vehicule* vehicule){
+    if(!vehicules){
+        return vehicules;    
+    }
+    //recupération des donnés du vehicule dans le 1er chainon vehicule 
+    *vehicule = *(vehicules->vehicule);
+    
+    //free le 1er chainon vehicule et renvoie le chainon vehicule suivant
+    _chainon_vehicule* p = vehicules;
+    vehicules = vehicules->p_next;
+    free(p);
+    return vehicules;
+}
+
 _vehicule* rechercher_vehicule_dans_liste(_chainon_vehicule* vehicules ,int vehicule_id){
 	if(!vehicules){
 		//printf("erreur le pointeur 'vehicules' dans _vehicule* rechercher_vehicule_dans_liste(...) est nul\n");
@@ -245,7 +257,7 @@ _vehicule* rechercher_vehicule_dans_liste(_chainon_vehicule* vehicules ,int vehi
 	return NULL;
 }
 
-
+//----------- fonctions pour la partie accident
 _accident* cree_accident(char* cle){
 	if(!cle){
 		printf("erreur le pointeur 'cle' dans _accident* cree_accident(...) est nul\n");
@@ -279,8 +291,6 @@ _accident* ajout_vehicule_a_accident(_accident* accident ,_vehicule* vehicule){
 	accident->vehicules = ajout_liste_vehicule(accident->vehicules ,vehicule);
 	return accident;
 }
-
-
 
 _accident* ajout_victime_a_accident(_accident* accident ,int vehicule_id ,_victime* victime){
 	//verifi si 'accident' et 'victime' est bien défini
@@ -346,6 +356,7 @@ int	AVL_a_fils_droit(_AVL_accident* a){
 	return a->fd != NULL;
 }
 
+//--fonctions sur la partie cle de l'AVL
 
 int get_char_len(char* c){
 	int len = 0;
@@ -363,7 +374,6 @@ int get_id_collision_len(char* cle){
 int compare_cle(char* cle_A ,char* cle_B)/*return: 1:(A>B) 0:(A==B) -1:(A<B)*/{ 		//"2005--------------------------------\0"
 	int len_A = get_id_collision_len(cle_A);
 	int len_B = get_id_collision_len(cle_B);
-	
 	if(!(len_A && len_B)){
 		
 		printf("erreur de longueur de id_collision dans int compare_cle(...)\n");
@@ -374,13 +384,13 @@ int compare_cle(char* cle_A ,char* cle_B)/*return: 1:(A>B) 0:(A==B) -1:(A<B)*/{ 
 	//conmparé les années
 	for(int i=0;i<anne_len;i++){
 		if(cle_A[i] < cle_B[i]){
-			return 1;
-		}
-		else if(cle_A[i] > cle_B[i]){
 			return -1;
 		}
+		else if(cle_A[i] > cle_B[i]){
+			return 1;
+		}
 	}
-	
+	//printf("");
 	//conmparé les id_collision
 	int taille_diff =  max(len_A ,len_B) - min(len_A ,len_B);
 	
@@ -392,7 +402,7 @@ int compare_cle(char* cle_A ,char* cle_B)/*return: 1:(A>B) 0:(A==B) -1:(A<B)*/{ 
 				//printf("a1\n");
 				return 1;
 			}
-		}printf("\n");
+		};
 	}
 	else if(len_A < len_B){
 		for(int i=0;i<taille_diff;i++){
@@ -424,6 +434,41 @@ int compare_cle(char* cle_A ,char* cle_B)/*return: 1:(A>B) 0:(A==B) -1:(A<B)*/{ 
 	
 }
 
+char* cree_cle(char* annee ,char* collision_id){
+	int collision_id_len = get_char_len(collision_id); //anne_len
+	int taille_cle = collision_id_len + anne_len +1;
+	char* new = NULL;
+	new = malloc(taille_cle*sizeof(char));
+	exit_if_null(new);
+	
+	for(int i=0;i<anne_len;i++){
+		new[i] = annee[i];
+	}
+	
+	for(int i=0;i<collision_id_len;i++){
+		new[i+anne_len] = collision_id[i];
+	}
+	new[taille_cle-1] = '\0';
+	
+	return new;
+}
+
+/*utile pour debugger le code(pour creer une cle aleratoire avec len chiffre(s) )*/
+char* rand_char_generator(int len){
+	char* new = NULL;
+	len++;
+	new = malloc((len)*sizeof(char)); 
+	exit_if_null(new);
+	
+	for(int i=0;i<len-1;i++){
+		new[i] = randint('0','9');
+	}
+	new[len] = '\0';
+	//printf("a <%p> <%s> \n",new,new);
+	return new;
+}
+
+//--fonctions sur l'equilibrage de L'AVL
 _AVL_accident* AVL_rotation_droite(_AVL_accident* a){
 	if(!AVL_a_fils_gauche(a)){
 		return a;
@@ -508,7 +553,6 @@ _AVL_accident* equilibrer_AVL(_AVL_accident* a){
 _AVL_accident* insert_AVL_rec(_AVL_accident* a ,_accident* accident ,int* h){
 	if(!a){
 	    *h = 1;
-	    printf("\n");
 		return cree_AVL_accident(accident);
 	}
 	//printf("<%d>\n",compare_cle(a->accident->cle ,accident->cle ));
@@ -541,136 +585,6 @@ _AVL_accident* insert_AVL(_AVL_accident* a ,_accident* accident){
 	return insert_AVL_rec(a ,accident ,&h);
 }
 
-
-void print_victime(_victime* victime){
-	if(!victime){
-		printf("                     |victime : NULL\n");
-		printf("                     |________\n");
-		return ;
-	}
-	printf("                     |victime (%p):\n",victime);
-	printf("                     |       type	:%d\n",victime->type);
-	printf("                     |       genre	:%d\n",victime->genre);
-	printf("                     |       location:%d\n",victime->location);
-	printf("                     |       age		:%d ans\n",victime->age);
-	printf("                     |_______gravite	:%d\n",victime->gravite);
-
-}
-
-void print_victime_liste(_chainon_victime* victimes){
-	if(!victimes){
-		printf("                     |victimes : <empty>\n");
-		printf("                     |________\n");
-		return ;
-	}
-	
-	print_victime(victimes->victime);
-	
-	_chainon_victime* p = victimes->p_next;
-	while(p){
-		printf("                          ||\n");
-		printf("                          ||\n");
-		printf("                          \\/\n");
-		print_victime(p->victime);
-		p = p->p_next;
-	}
-}
-
-void print_vehicule(_vehicule* vehicule){
-	if(!vehicule){
-		printf("              |vehicule : NULL\n");
-		printf("              |________\n");
-		return ;
-	}
-	printf("              |vehicule (%p):\n",vehicule);
-	printf("              |       id      :%d\n",vehicule->vehicule_id);
-	printf("              |       purpose	:%d\n",vehicule->purpose);
-	printf("              |_______victimes:\n");
-	print_victime_liste(vehicule->victimes);
-	
-}
-
-void print_vehicule_liste(_chainon_vehicule* vehicules){
-	if(!vehicules){
-		printf("              |vehicules : <empty>\n");
-		printf("              |________\n");
-		return ;
-	}
-	
-	print_vehicule(vehicules->vehicule);
-	
-	_chainon_vehicule* p = vehicules->p_next;
-	while(p){
-		printf("                 ||\n");
-		printf("                 ||\n");
-		printf("                 \\/\n");
-		print_vehicule(p->vehicule);
-		p = p->p_next;
-	}
-}
-
-void print_accident(_accident* accident){
-	if(!accident){
-		printf("      |accident : NULL\n");
-		return ;
-	}
-	printf("      |accident(%p):\n",accident);
-	printf("      |           cle:%s\n",accident->cle);
-	printf("      |_____vehicules:\n");
-	print_vehicule_liste(accident->vehicules);
-}
-
-void print_noeud_AVL_accident(_AVL_accident* a){
-	if(!a){
-		printf("|noeud_AVL : NULL\n");
-		return ;
-	}
-	printf("|noeud_AVL(%p):\n",a);
-	printf("|     eq:%d\n",a->eq);
-	printf("|     fg: %p			|_fg: %p\n",a->fg,a->fd);
-	printf("|_____accident:\n",a->accident);
-	print_accident(a->accident);
-}
-
-void print_AVL_accident_suffixe(_AVL_accident* a){
-		if(AVL_a_fils_gauche(a)){
-			print_AVL_accident_suffixe(a->fg);	
-			printf("\n");
-		}
-		if(AVL_a_fils_droit(a)){
-			print_AVL_accident_suffixe(a->fd);
-			printf("\n");
-		}
-		print_noeud_AVL_accident(a);	
-		printf("\n");
-}
-
-void print_AVL_accident_prefixe(_AVL_accident* a){
-		print_noeud_AVL_accident(a);	
-		printf("\n");
-		if(AVL_a_fils_gauche(a)){
-			print_AVL_accident_prefixe(a->fg);
-			printf("\n");	
-		}
-		if(AVL_a_fils_droit(a)){
-			print_AVL_accident_prefixe(a->fd);	
-			printf("\n");
-		}
-}
-
-void print_AVL_accident_interfixe(_AVL_accident* a){
-		if(AVL_a_fils_gauche(a)){
-			print_AVL_accident_interfixe(a->fg);	
-			printf("\n");
-		}
-		print_noeud_AVL_accident(a);	
-		printf("\n");
-		if(AVL_a_fils_droit(a)){
-			print_AVL_accident_interfixe(a->fd);
-			printf("\n");	
-		}
-}
-
 _AVL_accident* rechercher_accident_dans_AVL(_AVL_accident* a ,char* cle){
     if(!a){
         return NULL;    
@@ -690,44 +604,7 @@ _AVL_accident* rechercher_accident_dans_AVL(_AVL_accident* a ,char* cle){
     }
 }
 
-
-
-char* cree_cle(char* annee ,char* collision_id){
-	int collision_id_len = get_char_len(collision_id); //anne_len
-	int taille_cle = collision_id_len + anne_len +1;
-	char* new = NULL;
-	new = malloc(taille_cle*sizeof(char));
-	exit_if_null(new);
-	
-	for(int i=0;i<anne_len;i++){
-		new[i] = annee[i];
-	}
-	
-	for(int i=0;i<collision_id_len;i++){
-		new[i+anne_len] = collision_id[i];
-	}
-	new[taille_cle-1] = '\0';
-	
-	return new;
-}
-
-/*utile pour debugger le code*/
-char* rand_char_generator(int len){
-	char* new = NULL;
-	len++;
-	new = malloc((len)*sizeof(char)); 
-	exit_if_null(new);
-	
-	for(int i=0;i<len-1;i++){
-		new[i] = randint('0','9');
-	}
-	new[len] = '\0';
-	//printf("a <%p> <%s> \n",new,new);
-	return new;
-}
-
-
-
+//fonction pour récupérer les informations des accidents d'un fichier vers un AVL acident
 _AVL_accident* getDataFromFile(const char* file_name){
 
     _AVL_accident* data_AVL = NULL;
@@ -838,34 +715,248 @@ _AVL_accident* getDataFromFile(const char* file_name){
     return data_AVL;
 }
 
-/*
-do {
-		error = scanf(" %c",&menu);
-		// savoir si le choix de menu est correct en fonction du menu actuelle
-		menu_choice_correct = ((current_menu == select_menu)&&((	(((menu=='s')||(menu=='d'))&&(current_game->play==1))||((menu=='j')&&(savefile))	)||(menu=='f')||(menu=='g')||(menu=='h'))) || ((current_menu != select_menu)&&((menu=='h')||(menu=='q')));  //savoir si le menu choisi est correct en fonction du menu actuel
-		if(!error){
-		    printf("input went wrong,flushing scanf()\n");
-		    do{
-		    }while(!scanf("%c"),&menu);
+_AVL_accident* creeRandomData(int nb_accident ,int nb_vehicule ,int nb_victime){
+    /* 
+    nb_accident accident dans l'AVL accident
+    nb_vehicule vehicule par noeud
+    nb_victime victime par noeud
+    */
+    //verification des paramètre
+    if(nb_accident < 0 ||  nb_vehicule < 0 || nb_victime < 0){
+        printf("erreur il y a au moins une des paramètres de _AVL_accident* creeRandomData(...) est négatif \n");
+		exit(0);
+    }
+    else if(nb_accident == 0 && (nb_vehicule || nb_victime) ){
+        printf("erreur pas d'accident pour mettre des vehicules/victimes car nb_accident est nul dans _AVL_accident* creeRandomData(...)\n");
+		exit(0);
+    }
+    else if(nb_vehicule == 0 && nb_victime ){
+        printf("erreur pas de vehicule pour mettre des victimes car nb_vehicule est nul dans _AVL_accident* creeRandomData(...)\n");
+		exit(0);
+    }
+    int location_victime_cas = -1;
+	_AVL_accident* a = NULL;
+	_accident* accident = NULL;
+	//creation des accident
+	for(int i=0;i<nb_accident;i++){
+		accident = cree_accident(rand_char_generator(10));
+		
+		//creation des vehicules
+		for(int i=0;i<nb_vehicule;i++){
+			accident = ajout_vehicule_a_accident(accident ,cree_vehicule(i,0));
 		}
-		if(!menu_choice_correct) {
-			printf("Le menu choisi est incorrect,veuillez recommencez\n");
+		
+		//creation des victimes
+		for(int i=0;i<nb_victime;i++){
+		    //pour la localistaion du victime
+    		location_victime_cas = randint(1,5);
+    		switch(location_victime_cas){
+    		    default:
+    		        break;
+    		    case(3):
+    		        location_victime_cas = locat_passager_arriere;
+    		        break;
+    		    case(4):
+    		        location_victime_cas = locat_pieton;
+    		        break;
+    		    case(5):
+    		        location_victime_cas = locat_autre;
+    		        break;
+    		}
+			accident = ajout_victime_a_accident(accident ,randint(0,nb_vehicule-1) ,cree_victime(randint(1,3) ,randint(1,3) ,randint(0,100) ,randint(0,4) ,location_victime_cas));
 		}
-	} while(!menu_choice_correct);
+		
+        //insertion de l'accident dans l'AVL accident
+		a = insert_AVL(a ,accident);
+	}
 	
-	*/
-	
-	
-void flush_scanf(){
-	char c ;
-	//int e = 0;
-	do{
-		//printf("flush >>>>%c\n",c);
-	}while(!scanf("%c",&c));
+	return a;
 
 }
 
-void fonction_CRASH_DATA( _AVL_accident* data_AVL){
+_AVL_accident* free_AVL(_AVL_accident* a){
+    if(!a){
+        return a;
+    }
+    
+    //pour free l'AVL on fait un parcour suffixe (gauche -> droite -> racine)
+    //free la partie gauche
+    a->fg = free_AVL(a->fg);
+    
+    //free la partie droite
+    a->fd = free_AVL(a->fd);
+    
+    
+    //recuperation de accident dans le noeud AVL accident et free la racine
+    _accident* temp_accident = NULL;
+    temp_accident = a->accident;
+    free(a);
+    
+    //free les vehicules de l'accident
+    _vehicule temp_vehicule;
+    _victime temp_victime;
+    while(temp_accident->vehicules){
+        temp_accident->vehicules = enleve_liste_vehicule(temp_accident->vehicules ,&temp_vehicule); 
+        //free les victimes du vehicule
+        while(temp_vehicule.victimes){
+            temp_vehicule.victimes = enleve_liste_victime(temp_vehicule.victimes ,&temp_victime);
+        }
+    }
+    return NULL;
+}
+
+//----------- fonctions pour la partie affichage d'information sur la partie victime ,vehicule ,accident ,AVL
+//----pour changer la couleur des lettres dans le terminal
+void color(unsigned char r, unsigned char g, unsigned char b){    //r ,g ,b apartient à l'intervalle [0,255]
+	printf("\x1B[38;2;%d;%d;%dm", r, g, b);// r:red g:green b:blue
+}
+void reset_color(){// revenir a la couleur par defaut
+	printf("\x1B[0m");                                            
+}
+//----
+
+void print_victime(_victime* victime){
+    color(227,181,181);
+	if(!victime){
+		printf("                     |victime : NULL\n");
+		printf("                     |________\n");
+		reset_color();
+		return ;
+	}
+	printf("                     |victime (%p):\n",victime);
+	printf("                     |       type    :%d\n",victime->type);
+	printf("                     |       genre   :%d\n",victime->genre);
+	printf("                     |       location:%d\n",victime->location);
+	printf("                     |       age     :%d ans\n",victime->age);
+	printf("                     |_______gravite :%d\n",victime->gravite);
+	reset_color();
+
+}
+
+void print_victime_liste(_chainon_victime* victimes){
+    color(173,125,125);
+	if(!victimes){
+		printf("                     |victimes : <empty>\n");
+		printf("                     |________\n");
+		reset_color();
+		return ;
+	}
+	
+	print_victime(victimes->victime);
+	
+	_chainon_victime* p = victimes->p_next;
+	while(p){
+		printf("                          ||\n");
+		printf("                          ||\n");
+		printf("                          \\/\n");
+		print_victime(p->victime);
+		p = p->p_next;
+	}
+	reset_color();
+}
+
+void print_vehicule(_vehicule* vehicule){
+    color(177,201,224);
+	if(!vehicule){
+		printf("              |vehicule : NULL\n");
+		printf("              |________\n");
+		reset_color();
+		return ;
+	}
+	printf("              |vehicule (%p):\n",vehicule);
+	printf("              |       id      :%d\n",vehicule->vehicule_id);
+	printf("              |       purpose :%d\n",vehicule->purpose);
+	printf("              |_______victimes:\n");
+	print_victime_liste(vehicule->victimes);
+	reset_color();
+}
+
+void print_vehicule_liste(_chainon_vehicule* vehicules){
+    color(128,155,181);
+	if(!vehicules){
+		printf("              |vehicules : <empty>\n");
+		printf("              |________\n");
+		reset_color();
+		return ;
+	}
+	
+	print_vehicule(vehicules->vehicule);
+	
+	_chainon_vehicule* p = vehicules->p_next;
+	while(p){
+		printf("                 ||\n");
+		printf("                 ||\n");
+		printf("                 \\/\n");
+		print_vehicule(p->vehicule);
+		p = p->p_next;
+	}
+	reset_color();
+}
+
+void print_accident(_accident* accident){
+    color(185,209,176);
+	if(!accident){
+		printf("      |accident : NULL\n");
+		reset_color();
+		return ;
+	}
+	printf("      |accident(%p):\n",accident);
+	printf("      |           cle:%s\n",accident->cle);
+	printf("      |_____vehicules:\n");
+	print_vehicule_liste(accident->vehicules);
+	reset_color();
+}
+
+void print_noeud_AVL_accident(_AVL_accident* a){
+    color(121,161,107);
+	if(!a){
+		printf("|noeud_AVL : NULL\n");
+		reset_color();
+		return ;
+	}
+	printf("|noeud_AVL(%p):\n",a);
+	printf("|     eq:%d\n",a->eq);
+	printf("|     fg: %p			|_fg: %p\n",a->fg,a->fd);
+	printf("|_____accident:\n",a->accident);
+	print_accident(a->accident);
+	reset_color();
+}
+
+void print_AVL_accident_suffixe(_AVL_accident* a){
+		if(AVL_a_fils_gauche(a)){
+			print_AVL_accident_suffixe(a->fg);	
+		}
+		if(AVL_a_fils_droit(a)){
+			print_AVL_accident_suffixe(a->fd);
+		}
+		print_noeud_AVL_accident(a);	
+		printf("\n");
+}
+
+void print_AVL_accident_prefixe(_AVL_accident* a){
+		print_noeud_AVL_accident(a);	
+		printf("\n");
+		if(AVL_a_fils_gauche(a)){
+			print_AVL_accident_prefixe(a->fg);
+		}
+		if(AVL_a_fils_droit(a)){
+			print_AVL_accident_prefixe(a->fd);	
+		}
+}
+
+void print_AVL_accident_interfixe(_AVL_accident* a){
+		if(AVL_a_fils_gauche(a)){
+			print_AVL_accident_interfixe(a->fg);	
+		}
+		print_noeud_AVL_accident(a);	
+		printf("\n");
+		if(AVL_a_fils_droit(a)){
+			print_AVL_accident_interfixe(a->fd);
+		}
+}
+
+//----------- fonctions pour la partie mode CRASH_DATA
+/*mode CRASH_DATA*/void fonction_CRASH_DATA( _AVL_accident* data_AVL){
 	if(!data_AVL){
 		printf("il y a aucun donnée dans data_AVL pour void fonction_CRASH_DATA(..)\n");
 		exit(0);
@@ -873,92 +964,135 @@ void fonction_CRASH_DATA( _AVL_accident* data_AVL){
  	
  	while(1){
  	
- 	char temp_year[4];
- 	char temp_collision_id[30];
- 	char* cle = NULL;
- 	
- 	int e = 0;
- 	
- 	//flush_scanf();
- 	while(!e){
- 		printf("Veuillez entrez l'année de l'accident\n");
- 		
- 		e = scanf(" %4s",temp_year);
- 		printf("e==%d ,temp_year==%s\n",e,temp_year);
- 		if(!e){
- 			flush_scanf();
- 			printf("erreur ,veuillez recommencez\n");
- 		}
- 	}
- 	flush_scanf();
- 	e = 0;
- 	while(!e){
- 		printf("Veuillez entrez l'id de l'accident\n");
- 		
- 		e = scanf(" %29s",temp_collision_id);
- 		if(!e){
- 			flush_scanf();
- 			printf("erreur ,veuillez recommencez\n");
- 		}
- 	}
-
-	cle = cree_cle(temp_year ,temp_collision_id);
-	printf("\ncle : %s\n\n\n",cle);
-	
- 	_AVL_accident* accident_recherher = rechercher_accident_dans_AVL(data_AVL ,cle);
- 	
- 	if(!accident_recherher){
- 		printf("aucun accident coorespondant a été trouvé pour la clé:%s\n",cle);
- 	}
- 	else{
- 		print_accident(accident_recherher->accident);
- 	}
+     	char temp_year[5];
+     	char temp_collision_id[31];
+     	char* cle = NULL;
+     	
+     	int e = 0;
+     	
+     	while(!e){
+     		printf("Veuillez entrez l'année de l'accident\n");
+     		
+     		e = scanf(" %4s",temp_year);
+     		//printf("e==%d ,temp_year==%s\n",e,temp_year);
+     		if(!e){
+     			flush_scanf();
+     			printf("erreur ,veuillez recommencez\n");
+     		}
+     	}
+     	temp_year[4] = '\0';
+     	flush_scanf();
+     	e = 0;
+     	while(!e){
+     		printf("Veuillez entrez l'id de l'accident\n");
+     		
+     		e = scanf(" %29s",temp_collision_id);
+     		if(!e){
+     			flush_scanf();
+     			printf("erreur ,veuillez recommencez\n");
+     		}
+     	}
+        temp_collision_id[30] = '\0';
+        flush_scanf();
+        
+    	cle = cree_cle(temp_year ,temp_collision_id);
+    	printf("\ncle : %s\n\n\n",cle);
+    	
+     	_AVL_accident* accident_recherher = rechercher_accident_dans_AVL(data_AVL ,cle);
+     	
+     	if(!accident_recherher){
+     		printf("aucun accident coorespondant a été trouvé pour la clé:%s\n",cle);
+     	}
+     	else{
+     		print_accident(accident_recherher->accident);
+     	}
  	
  	}
 }
 
+//----------- fonctions pour la partie mode PLACE_DU_MORT(bonus)
+void victimes_compter_copilote_mort(_chainon_victime* victimes ,int* nb_mort_total ,int* nb_copilote_mort){
+    if(!victimes){
+        return;    
+    }
+    if(victimes->victime->gravite == tue){
+        (*nb_mort_total) ++;//augmente le compteur de mort nb_mort_total si la victime est mort
+        if(victimes->victime->location == locat_passager_avant){
+            (*nb_copilote_mort) ++;//augment le compteur de mort copilote nb_copilote_mort si le passager mort est un copilote
+        }
+    }
+    //on passe à la victime suivante dans liste de victime
+    victimes_compter_copilote_mort(victimes->p_next ,nb_mort_total ,nb_copilote_mort);
+}
+
+void vehicules_compter_copilote_mort(_chainon_vehicule* vehicules ,int* nb_mort_total ,int* nb_copilote_mort){
+    if(!vehicules){
+        return;    
+    }
+    //compter le nombre de mort et le nombre de copilote mort dans la liste de victime du vehicule
+    victimes_compter_copilote_mort(vehicules->vehicule->victimes ,nb_mort_total ,nb_copilote_mort);
+    //on passe au vehicule suivant dans la liste de vehicule
+    vehicules_compter_copilote_mort(vehicules->p_next ,nb_mort_total ,nb_copilote_mort);
+}
+
+void AVL_compter_copilote_mort(_AVL_accident* a ,int* nb_mort_total ,int* nb_copilote_mort){
+    if(!a){
+        return;
+    }
+    //compter le nombre de mort et le nombre de copilote mort dans la liste de vehicule de l'accident du noeud AVL
+    vehicules_compter_copilote_mort(a->accident->vehicules ,nb_mort_total ,nb_copilote_mort);
+    
+    //on passe dans le sous arbre gauche
+    AVL_compter_copilote_mort(a->fg ,nb_mort_total ,nb_copilote_mort);
+    //on passe dans le sous arbre droite
+    AVL_compter_copilote_mort(a->fd ,nb_mort_total ,nb_copilote_mort);
+}
+
+/*(mode) PLACE_DU_MORT*/void fonction_PLACE_DU_MORT( _AVL_accident* data_AVL){
+    int nb_mort_total = 0;
+    int nb_copilote_mort = 0;
+    //compter le nombre de mort et le nombre de copilote mort dans l'AVL
+    AVL_compter_copilote_mort(data_AVL ,&nb_mort_total ,&nb_copilote_mort);
+    
+    //calcule de pourcentage pour le nombre de copilote mort par rapport au nombre total de vicime mort
+    float pourcentage = 0;
+    
+    //affichage
+    if(nb_mort_total){
+        pourcentage = (nb_copilote_mort*100.0)/nb_mort_total;
+        printf("le nombre de passager avant mort total par rapport au nombre de victime mort total est de %f %\n",pourcentage);
+    }
+    else{
+        printf("le nombre de passager avant mort total par rapport au nombre de victime mort total est de 0.00%\n");    
+    }
+    printf("pour:\n");
+    printf("    - nombre de passager avant mort total : %d\n",nb_copilote_mort);
+    printf("    - nombre de mort total : %d\n",nb_mort_total);
+    printf("\n");
+    
+}
 
 void main(){
 
-        for(int i=0;i<500;i++){
+    for(int i=0;i<500;i++){
 		printf("\n");
 	}
-
-
-
 	printf("startig program\n\n");
 
-	
-                                     
+
 	//srand(time(NULL));
-/*
-	_AVL_accident* a = NULL;
-	_accident* accident = NULL;
-	int nb_accident = 1000; 
-	int nb_vehicule = 0; 
-	int nb_victime = 0;
-	for(int i=0;i<nb_accident;i++){
-		accident = cree_accident(rand_char_generator(10));
-		
-		for(int i=0;i<nb_vehicule;i++){
-			accident = ajout_vehicule_a_accident(accident ,cree_vehicule(i,0));
-		}
-		
-		for(int i=0;i<nb_victime;i++){
-			accident = ajout_victime_a_accident(accident ,randint(0,nb_vehicule-1) ,cree_victime(randint(1,3) ,randint(1,3) ,randint(0,100) ,randint(0,4) ,randint(1,2)));
-		}
-		
-		a = insert_AVL(a ,accident);
-	}
+    _AVL_accident* a = NULL;
+	a = creeRandomData(10,0,0);
 	
-	print_AVL_accident_suffixe(a);
-	//print_noeud_AVL_accident(a);
-
-	
-
-
-    printf("\n%p\n",rechercher_accident_dans_AVL(a ,"5547656938\0"));
-*/
+	print_AVL_accident_interfixe(a);
+	fonction_PLACE_DU_MORT(a);
+	//fonction_CRASH_DATA(a);
+	printf("free AVL\n");
+	a = free_AVL(a);
+	print_AVL_accident_interfixe(a);
+    
+    
+    /*
     const char file_name[file_name_max_len] = "cy_crash_tech_big_shuffled.csv\0";
     //const char file_name[file_name_max_len] = "cy_crash_tech_small_shuffled.csv\0";
     
@@ -968,11 +1102,11 @@ void main(){
     a = getDataFromFile(file_name);
     print_AVL_accident_suffixe(a);
 	fonction_CRASH_DATA(a);
+	fonction_PLACE_DU_MORT(a);
+    */
 
-
-
+    
 	printf("program ended\n");
-	
 	for(int i=0;i<0;i++){
 		printf("\n");
 	}
