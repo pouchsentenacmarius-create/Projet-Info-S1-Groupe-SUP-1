@@ -3,11 +3,14 @@
 #include <time.h>
 #include <string.h>
 
-#define SIZE 20;
+#define LONG 20
+#define LARG 5
 
 
 
 int main(int argc,char *argv[]){
+	char* nom_fichier;
+	int tab[LONG][LARG];
 	if(strcmp(argv[1], "YEAR_DATA") == 0){
 	FILE* fichier = fopen(argv[2], "r");
 	if(fichier == NULL){
@@ -18,7 +21,24 @@ int main(int argc,char *argv[]){
 	unsigned int type_usagers, genre, annee_naissance, but;
 	unsigned int annee, severite;
 	
-	
+	while(fscanf(fichier, "%u;%u;%u;%u;%u;%u;%u;%u;%u;",
+		&annee, &id_accident, &id_vehicule, &localisation, &type_usagers, &severite, &genre, &annee_naissance, &but) == 9){
+			if(severite == 1){
+				tab[annee-2005][1]++;
+			}
+			else if(severite == 2){
+				tab[annee-2005][2]++;
+			}
+			else if(severite == 3){
+				tab[annee-2005][3]++;
+			}
+			else if(severite == 4){
+				tab[annee-2005][4]++;
+			}
+			if(tab[annee-2005][0] < id_accident){
+				tab[annee-2005][0] = id_accident;
+			}
+	}
 	}
 	return 0;
 }
