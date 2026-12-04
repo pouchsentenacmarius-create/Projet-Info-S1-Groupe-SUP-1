@@ -554,11 +554,16 @@ _AVL_accident* rechercher_accident_dans_AVL(_AVL_accident* a ,char* cle){
 _AVL_accident* getDataFromFile(const char* file_name){
 
     _AVL_accident* data_AVL = NULL;
-
+/*
     char temp_year[10];
     char temp_collision_id[30];
     char temp_birth_year[10];
-
+*/
+	//avec allocation dynamique à la suite du code
+	char* temp_year = NULL;
+    char* temp_collision_id = NULL;
+    char* temp_birth_year = NULL;
+    //--------------
     
     int temp_location;
     int temp_user_type;
@@ -592,18 +597,22 @@ _AVL_accident* getDataFromFile(const char* file_name){
     int e;
 
     while(1){
+    
+    	temp_year = NULL;
+    	temp_collision_id = NULL;
+   		temp_birth_year = NULL;
 	
         e = fscanf(f,
-            " %9[^;];%29[^;];%d;%d;%d;%d;%d;%9[^;];%d",
-            temp_year,
-            temp_collision_id,
-            &temp_vehicul_id,
-            &temp_location,
-            &temp_user_type,
-            &temp_severity,
-            &temp_gender,
-            temp_birth_year,
-            &temp_purpose
+            " %m[^;];%m[^;];%d;%d;%d;%d;%d;%m[^;];%d",  //%m est comme %s mais avec le malloc qui est inclue
+            &temp_year,	//char**
+            &temp_collision_id, //char**
+            &temp_vehicul_id, //int*
+            &temp_location, //int*
+            &temp_user_type, //int*
+            &temp_severity, //int*
+            &temp_gender, //int*
+            &temp_birth_year, //char**
+            &temp_purpose //int*
         );
 	/*
 		printf("<e==%d> %s;%s;%d;%d;%d;%d;%d;%s;%d\n",e
@@ -649,8 +658,11 @@ _AVL_accident* getDataFromFile(const char* file_name){
         temp_age = atoi(temp_year) - atoi(temp_birth_year);
         // Création du chainon victime
         temp_victime = cree_chainon_victime((char)temp_user_type ,(char)temp_gender ,temp_age ,(char)temp_severity ,(char)temp_location);
+        //printf("	vehicule(%p) victime(%d)\n",temp_vehicule,temp_victime);
         temp_vehicule = ajout_victime_a_vehicule(temp_vehicule ,temp_victime);
-        
+        free(temp_year);
+        free(temp_collision_id);
+        free(temp_birth_year);
     }
 	
     fclose(f);
@@ -799,7 +811,7 @@ void print_vehicule_liste(_chainon_vehicule* vehicules){
 		printf("       |       id      :%d\n",p->vehicule_id);
 		printf("       |       purpose :%d\n",p->purpose);
 		printf("       |_______victimes:\n");
-		print_victime_liste(vehicules->victimes);
+		print_victime_liste(p->victimes);
 		p = p->p_suivant;
 	}while(p);
 	reset_color();
@@ -970,7 +982,6 @@ void AVL_compter_copilote_mort(_AVL_accident* a ,int* nb_mort_total ,int* nb_cop
     printf("    - nombre de passager avant mort total : %d\n",nb_copilote_mort);
     printf("    - nombre de mort total : %d\n",nb_mort_total);
     printf("\n");
-    
 }
 
 void main(){
@@ -980,14 +991,13 @@ void main(){
     printf("getting data\n");
     
     a = getDataFromFile(file_name);
-    //a = creeRandomData(500,3,8);
+   // a = creeRandomData(100,3,5);
     printf("finished getting data\n");
-    print_AVL_accident_interfixe(a);
+	print_AVL_accident_interfixe(a);
     fonction_PLACE_DU_MORT(a);
     //fonction_CRASH_DATA(a);
-    //a = free_AVL(a);
-    //print_AVL_accident_interfixe(a);
-    
+    a = free_AVL(a);
+    print_AVL_accident_interfixe(a);
 
 }
 
