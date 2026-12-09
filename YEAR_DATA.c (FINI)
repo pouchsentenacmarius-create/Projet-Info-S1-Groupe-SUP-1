@@ -4,66 +4,141 @@
 #include <string.h>
 
 #define LONG 20
-#define LARG 5
+#define LARG 6
 
+typedef struct abr{
+	unsigned int id;
+	struct abr* fg;
+	struct abr* fd;
+}ABR;
 
+ABR* CreaNoeud(int val){
+	ABR* nouv = malloc(sizeof(ABR));
+	nouv->id = val;
+	nouv->fg = NULL;
+	nouv->fd = NULL;
+	return nouv;
+}
+
+ABR* InserNoeud(ABR* pArb, int val){
+    ABR* tmp = pArb;
+	if(tmp == NULL){
+		return CreaNoeud(val);
+	}
+	else if(tmp->id == val){
+		return pArb;
+	}
+	else if(tmp->id > val){
+		tmp->fg = InserNoeud(tmp->fg, val);
+	}
+	else if(tmp->id < val){
+	    tmp->fd = InserNoeud(tmp->fd, val);
+	}
+	return pArb;
+}
+
+int EstdansAbr(ABR* pArb, int val){
+    if(pArb == NULL){
+        return 0;
+    }
+    else if(pArb->id == val){
+        return 1;
+    }
+    else if(pArb->id > val){
+        return EstdansAbr(pArb->fg, val);
+    }
+    else if(pArb->id < val){
+        return EstdansAbr(pArb->fd, val);
+    }
+}
+
+void libererAbr(ABR* pArb){
+    if(pArb == NULL){
+        return;
+    }
+    libererAbr(pArb->fg);
+    libererAbr(pArb->fd);
+    free(pArb);
+}
+
+void afficher_stats_annee(int tab[LONG][LARG], int annee){
+    printf("\n=== Statistiques pour l'annee %d ===\n", annee);
+    printf("Nombre total d'accidents : %d\n", tab[annee - 2005][0]);
+    printf("Severite 0 (non renseigne / autre) : %d\n", tab[annee - 2005][1]);
+    printf("Severite 1 (indemne)               : %d\n", tab[annee - 2005][2]);
+    printf("Severite 2 (tue)                   : %d\n", tab[annee - 2005][3]);
+    printf("Severite 3 (blesse grave)           : %d\n", tab[annee - 2005][4]);
+    printf("Severite 4 (blesse leger)          : %d\n", tab[annee - 2005][5]);
+}
+
+void menu_year_data(int tab[LONG][LARG]) {
+    int choix = 0;
+    while (1) {
+        printf("\n--- MENU YEAR_DATA (2005 - 2024) ---\n");
+        printf("Entrez une annee entre 2005 et 2024 pour consulter les statistiques,\n");
+        printf("ou entrez 0 pour quitter : ");
+
+        if (scanf("%d", &choix) != 1) {
+            printf("Saisie invalide. Fin de la consultation.\n");
+            break;
+        }
+
+        if (choix == 0) {
+            printf("Fermeture du menu YEAR_DATA.\n");
+            break;
+        }
+
+        if (choix < 2005 || choix > 2024) {
+            printf("Annee hors plage (2005-2024). Veuillez reessayer.\n");
+            continue;
+        }
+
+        afficher_stats_annee(tab, choix);
+    }
+}
 
 void main(int argc,char *argv[]){
-	char* nom_fichier;
 	int tab[LONG][LARG] = {0};
-		unsigned int **tabid = malloc(LONG*sizeof(unsigned int*));
-		if(tabid == NULL){
-			printf("Erreur d'allocation pour le tableau d'ID");
-			exit(1);
-		}
-		for (int a = 0; a < LONG; a++) {
-    			tabid[a] = calloc(NBID, sizeof(unsigned int));
-    			if (tabid[a] == NULL) {
-        			printf("Erreur d'allocation mémoire\n");
-        			for (int k = 0; k < a; k++) {
-            				free(tabid[k]);
-        			}
-        			free(tabid);
-        			exit(1);
-    			}
-		}
-		FILE* fichier = fopen(argv[2], "r");
-		if(fichier == NULL){
-			printf("Erreur d'ouverture");
-			exit(1);
-		}
-		unsigned int id_accident, id_vehicule, localisation;
-		unsigned int type_usagers, genre, annee_naissance;
-		int but, severite;
-		unsigned int annee;
-		
-		fscanf(fichier, "%*[^\n]");
-		
-		while(fscanf(fichier, "%u;%u;%u;%u;%u;%d;%u;%u;%d",
-			&annee, &id_accident, &id_vehicule, &localisation, &type_usagers, &severite, &genre, &annee_naissance, &but) == 9){
-				if ((annee < 2005) || (annee > 2024)){
-					printf("Erreur d'année");
-					exit(1);
-				}
-				if(severite >= 0 && severite <= 4){
-					tab[annee-2005][severite + 1]++;
-				}
-				if (id_accident < NBID) {
-    					if (tabid[annee - 2005][id_accident] == 0) {
-        					tabid[annee - 2005][id_accident] = id_accident;
-        					tab[annee - 2005][0]++;
-    					}
-				}
-		}
-		for (int i = 0; i < 20; i++){
-				printf("\n");
-			for (int j = 0; j < 6; j++){
-				printf("| %u |", tab[i][j]);
+	ABR** tabid = calloc(LONG, sizeof(ABR*));
+	if(tabid == NULL){
+	    printf("Erreur d'allocation du tableau d'ID");
+	    exit(1);
+	}
+	FILE* fichier = fopen(argv[2], "r");
+	if(fichier == NULL){
+		printf("Erreur d'ouverture");
+		exit(1);
+	}
+	unsigned int id_accident, id_vehicule, localisation;
+	unsigned int type_usagers, genre, annee_naissance;
+	int but, severite;
+	unsigned int annee;
+	
+	fscanf(fichier, "%*[^\n]");
+	
+	while(fscanf(fichier, "%u;%u;%u;%u;%u;%d;%u;%u;%d",
+		&annee, &id_accident, &id_vehicule, &localisation, &type_usagers, &severite, &genre, &annee_naissance, &but) == 9){
+			if ((annee < 2005) || (annee > 2024)){
+				printf("Erreur d'année");
+				exit(1);
 			}
+			if(severite >= 0 && severite <= 4){
+				tab[annee-2005][severite + 1]++;
+			}
+			if(EstdansArb(tabid[annee - 2005], id_accident) != 1){
+			    tabid[annee - 2005] = InserNoeud(tabid[annee - 2005], id_accident);
+			    tab[annee-2005][0]++;
+			}
+	}
+	for (int i = 0; i < 20; i++){
+			printf("\n");
+		for (int j = 0; j < LARG; j++){
+			printf("| %u |", tab[i][j]);
 		}
-		fclose(fichier);
-		for(int a = 0; a < LONG; a++){
-			free(tabid[a]);
-		}
-		free(tabid);
-		}
+	}
+	fclose(fichier);
+	for(int a = 0; a < LONG; a++){
+		libererAbr(tabid[a]);
+	}
+	free(tabid);
+}
