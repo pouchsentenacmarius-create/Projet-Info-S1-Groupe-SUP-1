@@ -29,8 +29,8 @@ static ABR* InserNoeud(ABR* pArb, int val){
 
 
 //Fonction de recherche pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95 et 127-129)
-static int EstdansAbr(ABR* pArb, int val){							*/On utilise un ABR dans chaque case du tableau afin de baisser la compléxité de recherche, une liste chainée aurait été plus complexe/*
-    if(pArb == NULL){												*/O(log(n)) en moyenne pour l'ABR et O(n) pour une liste chainée/*
+static int EstdansAbr(ABR* pArb, int val){							/*On utilise un ABR dans chaque case du tableau afin de baisser la compléxité de recherche, une liste chainée aurait été plus complexe*/
+    if(pArb == NULL){												/*O(log(n)) en moyenne pour l'ABR et O(n) pour une liste chainée*/
         return 0;
     }
     else if(pArb->id == val){
@@ -45,8 +45,8 @@ static int EstdansAbr(ABR* pArb, int val){							*/On utilise un ABR dans chaque
 }
 
 //Fonction de libération de la memoire apres utilisation de l'ABR des ID (Pk un ABR pour les ID? Voir ligne 95 et 127-129)
-static void libererAbr(ABR* pArb){								*/Pour éviter d'utiliser une trop grosse place à cause du tableau qui peut contenir plusieurs centaines de milliers d'ID par année/*
-    if(pArb == NULL){											*/On libère l'espace alloué pour le construire une case a la fois grâce a libererAbr puis le tableau statique a la fin avec free(tabid)/*
+static void libererAbr(ABR* pArb){								/*Pour éviter d'utiliser une trop grosse place à cause du tableau qui peut contenir plusieurs centaines de milliers d'ID par année*/
+    if(pArb == NULL){											/*On libère l'espace alloué pour le construire une case a la fois grâce a libererAbr puis le tableau statique a la fin avec free(tabid)*/
         return;
     }
     libererAbr(pArb->fg);
@@ -92,7 +92,7 @@ static void menu(int tab[LONG][LARG]) {
 
 int exec_YEAR_DATA(char* nom_fichier){
 	int tab[LONG][LARG] = {0};
-	ABR** tabid = calloc(LONG, sizeof(ABR*)); */Je crée un tableau d'ABR pour stocker les ID croisés par année et contrer le problème d'ID qui ne sont pas croissants 1 à 1/*
+	ABR** tabid = calloc(LONG, sizeof(ABR*)); /*Je crée un tableau d'ABR pour stocker les ID croisés par année et contrer le problème d'ID qui ne sont pas croissants 1 à 1*/
 	if(tabid == NULL){
 	    printf("Erreur d'allocation du tableau d'ID");
 	    return 1;;
@@ -124,8 +124,8 @@ int exec_YEAR_DATA(char* nom_fichier){
 			if(severite >= 0 && severite <= 4){
 				tab[annee-2005][severite + 1]++;
 			}
-			if(EstdansArb(tabid[annee - 2005], id_accident) != 1){
-			    tabid[annee - 2005] = InserNoeud(tabid[annee - 2005], id_accident);
+			if(EstdansArb(tabid[annee - 2005], id_accident) != 1){							/* Si on ne trouve pas l'ID dans le tableau d'ID de l'année correspondante alors on crée son noeud dans l'ABR*/
+			    tabid[annee - 2005] = InserNoeud(tabid[annee - 2005], id_accident);			/*	et on ajoute un accident de plus au tableau statique à l'année correspondante*/
 			    tab[annee-2005][0]++;
 			}
 	}
