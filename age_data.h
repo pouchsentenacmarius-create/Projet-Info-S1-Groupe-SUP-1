@@ -1,5 +1,5 @@
-#ifndef AGE_H 
-  #define AGE_H 
+#ifndef AGE_DATA_H 
+  #define AGE_DATA_H 
 
   #define TAILLE_LIGNE 256
   #define AGE_MAX 120          // age maximal accepte
