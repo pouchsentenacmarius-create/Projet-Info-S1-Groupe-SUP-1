@@ -1,6 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "utile.h"
+#include "victime.h"
 
 //declaration de la structure pour la liste chainé de structure victime
 typedef struct _Chainon_victime{ // 8 + 5*1 = 13 octets
