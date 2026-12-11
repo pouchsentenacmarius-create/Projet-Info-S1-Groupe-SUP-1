@@ -1,7 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "utile.h"
-#include "victime.h"
+#include "vehicule.h"
 
 //declaration de la structure pour la liste chainé de structure vehicule
   typedef struct _Chainon_vehicule{  // 2*8 + 4 + 1= 21 octets
