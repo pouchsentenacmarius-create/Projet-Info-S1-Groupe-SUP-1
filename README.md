@@ -16,7 +16,7 @@ Les fonctions pour les autres modes sont seulement en 2 fichier, 1 en ".h" et un
 
 ## Compilation
 "make"
-Avec tous les fichiers présents dans le dossier mis a disposition
+Avec tous les fichiers présents dans le dossier mis a disposition dans le dossier d'execution de la commande
 
 ## Éxécution
 ./exec <mode> <fichier.csv (de la forme décrite plus tôt)>
