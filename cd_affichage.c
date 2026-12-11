@@ -1,6 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "AVL.h"
+#include "affichage.h"
 
 //----------- fonctions pour la partie affichage d'information sur la partie victime ,vehicule ,accident ,AVL
 //----pour changer la couleur des lettres dans le terminal
