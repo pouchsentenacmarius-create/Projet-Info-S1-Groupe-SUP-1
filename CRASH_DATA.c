@@ -1,7 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "AVL.h"
-#include "affichage.h"
+#include "crash_data.h"
 
 //----------- fonctions pour la partie mode CRASH_DATA
 /*mode CRASH_DATA*/void fonction_CRASH_DATA( _AVL_accident* data_AVL){
