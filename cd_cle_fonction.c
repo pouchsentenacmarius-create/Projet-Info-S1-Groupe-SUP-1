@@ -1,7 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "utile.h"
-#define  anne_len 4 
+#include "cle_fonction.h"
 
 int trouve_char_len(char* c){
 	int len = 0;
