@@ -24,9 +24,9 @@ Avec au choix YEAR_DATA, CRASH_DATA, AGE_DATA et PLACE_DU_MORT
 
 ## Utilisation des modes
 YEAR_DATA:
--Séléction d'une année entre 2005 et 2024 en tapant au clavier
--Pendant l'observation des données d'une année on peut en taper une autre pour observer ses informations
--Appuyer sur 0 pour fermer le mode
+- Séléction d'une année entre 2005 et 2024 en tapant au clavier
+- Pendant l'observation des données d'une année on peut en taper une autre pour observer ses informations
+- Appuyer sur 0 pour fermer le mode
 
 AGE_DATA:
 
