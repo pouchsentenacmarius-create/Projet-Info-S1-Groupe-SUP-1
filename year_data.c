@@ -39,7 +39,7 @@ static int EstdansAbr(ABR* pArb, int val){				/*On utilise un ABR dans chaque ca
     else if(pArb->id > val){
         return EstdansAbr(pArb->fg, val);
     }
-    else if(pArb->id < val){
+    else(pArb->id < val){
         return EstdansAbr(pArb->fd, val);
     }
 }
@@ -116,7 +116,7 @@ int exec_YEAR_DATA(char* nom_fichier){
 				printf("Erreur d'année");
 				fclose(fichier);
 				for (int a = 0; a < LONG; a++) {
-                liberer_abr(tabid[a]);
+                liberer_Abr(tabid[a]);
             	}
             	free(tabid);
             	return 1;
@@ -124,7 +124,7 @@ int exec_YEAR_DATA(char* nom_fichier){
 			if(severite >= 0 && severite <= 4){
 				tab[annee-2005][severite + 1]++;
 			}
-			if(EstdansArb(tabid[annee - 2005], id_accident) != 1){							/* Si on ne trouve pas l'ID dans le tableau d'ID de l'année correspondante alors on crée son noeud dans l'ABR*/
+			if(EstdansAbr(tabid[annee - 2005], id_accident) != 1){							/* Si on ne trouve pas l'ID dans le tableau d'ID de l'année correspondante alors on crée son noeud dans l'ABR*/
 			    tabid[annee - 2005] = InserNoeud(tabid[annee - 2005], id_accident);			/*	et on ajoute un accident de plus au tableau statique à l'année correspondante*/
 			    tab[annee-2005][0]++;
 			}
