@@ -1,6 +1,4 @@
-#include <string.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include "age_data.h"
 
 #define TAILLE_LIGNE 256
 #define AGE_MAX 120          // age maximal accepte
