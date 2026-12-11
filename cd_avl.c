@@ -1,7 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "accident.h"
-#include "cle_fonction.h"
+#include "avl.h"
 
 int	AVL_est_feuille(_AVL_accident* a){
 	if(!a){
