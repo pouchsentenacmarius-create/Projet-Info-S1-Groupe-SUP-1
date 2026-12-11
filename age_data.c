@@ -1,21 +1,6 @@
-#include <string.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include "age_data.h"
 
-#define TAILLE_LIGNE 256
-#define AGE_MAX 120          // age maximal accepte
-#define LARGEUR_BARRE 30
-#define MODE_TYPE 1
-#define MODE_GENRE 2
-
-// liste chainee triee des ages
-typedef struct _Chainon_age{
-	struct _Chainon_age* p_suivant;
-	int nb[3][3];  // nb[type][genre] : type 0=conducteur 1=passager 2=pieton ; genre 0=M 1=F 2=autre
-	int age;
-}_chainon_age;
-
-void exit_if_null(void* p){
+static void exit_if_null(void* p){
 	if(!p){
 		printf("Erreur : allocation memoire impossible\n");
 		exit(1);
@@ -281,6 +266,7 @@ void age_menu(_chainon_age* ages){
 	}
 }
 
+/*
 int main(int argc, char** argv){
 	if(argc!=2){
 		printf("Usage : %s <fichier.csv>\n", argv[0]);
@@ -291,3 +277,4 @@ int main(int argc, char** argv){
 	ages=age_liberer(ages);
 	return 0;
 }
+*/
