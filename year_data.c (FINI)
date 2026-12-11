@@ -29,8 +29,8 @@ static ABR* InserNoeud(ABR* pArb, int val){
 
 
 //Fonction de recherche pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95 et 127-129)
-static int EstdansAbr(ABR* pArb, int val){							/*On utilise un ABR dans chaque case du tableau afin de baisser la compléxité de recherche, une liste chainée aurait été plus complexe*/
-    if(pArb == NULL){												/*O(log(n)) en moyenne pour l'ABR et O(n) pour une liste chainée*/
+static int EstdansAbr(ABR* pArb, int val){				/*On utilise un ABR dans chaque case du tableau afin de baisser la compléxité de recherche, une liste chainée aurait été plus complexe*/
+    if(pArb == NULL){									/*O(log(n)) en moyenne pour l'ABR et O(n) pour une liste chainée*/
         return 0;
     }
     else if(pArb->id == val){
@@ -45,8 +45,8 @@ static int EstdansAbr(ABR* pArb, int val){							/*On utilise un ABR dans chaque
 }
 
 //Fonction de libération de la memoire apres utilisation de l'ABR des ID (Pk un ABR pour les ID? Voir ligne 95 et 127-129)
-static void libererAbr(ABR* pArb){								/*Pour éviter d'utiliser une trop grosse place à cause du tableau qui peut contenir plusieurs centaines de milliers d'ID par année*/
-    if(pArb == NULL){											/*On libère l'espace alloué pour le construire une case a la fois grâce a libererAbr puis le tableau statique a la fin avec free(tabid)*/
+static void libererAbr(ABR* pArb){						/*Pour éviter d'utiliser une trop grosse place à cause du tableau qui peut contenir plusieurs centaines de milliers d'ID par année*/
+    if(pArb == NULL){									/*On libère l'espace alloué pour le construire une case a la fois grâce a libererAbr puis le tableau statique a la fin avec free(tabid)*/
         return;
     }
     libererAbr(pArb->fg);
