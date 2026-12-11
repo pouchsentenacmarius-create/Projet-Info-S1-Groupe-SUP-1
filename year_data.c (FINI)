@@ -57,18 +57,18 @@ static void libererAbr(ABR* pArb){						/*Pour éviter d'utiliser une trop gross
 static void afficher_stats_annee(int tab[LONG][LARG], int annee){
     printf("\n=== Statistiques pour l'annee %d ===\n", annee);
     printf("Nombre total d'accidents : %d\n", tab[annee - 2005][0]);
-    printf("Severite 0 (non renseigne / autre) : %d\n", tab[annee - 2005][1]);
-    printf("Severite 1 (indemne)               : %d\n", tab[annee - 2005][2]);
-    printf("Severite 2 (tue)                   : %d\n", tab[annee - 2005][3]);
-    printf("Severite 3 (blesse grave)           : %d\n", tab[annee - 2005][4]);
-    printf("Severite 4 (blesse leger)          : %d\n", tab[annee - 2005][5]);
+    printf("Severite 0 (non renseigné / autre) : %d\n", tab[annee - 2005][1]);
+    printf("Severite 1 (indemne(s))               : %d\n", tab[annee - 2005][2]);
+    printf("Severite 2 (tué(s))                   : %d\n", tab[annee - 2005][3]);
+    printf("Severite 3 (blessé(s) grave)           : %d\n", tab[annee - 2005][4]);
+    printf("Severite 4 (blessé(s) leger)          : %d\n", tab[annee - 2005][5]);
 }
 
 static void menu(int tab[LONG][LARG]) {
     int choix = 0;
     while (1) {
         printf("\n--- MENU YEAR_DATA (2005 - 2024) ---\n");
-        printf("Entrez une annee entre 2005 et 2024 pour consulter les statistiques,\n");
+        printf("Entrez une année entre 2005 et 2024 pour consulter les statistiques,\n");
         printf("ou entrez 0 pour quitter : ");
 
         if (scanf("%d", &choix) != 1) {
@@ -82,7 +82,7 @@ static void menu(int tab[LONG][LARG]) {
         }
 
         if (choix < 2005 || choix > 2024) {
-            printf("Annee hors plage (2005-2024). Veuillez reessayer.\n");
+            printf("Année hors plage (2005-2024). Veuillez reessayer.\n");
             continue;
         }
 
