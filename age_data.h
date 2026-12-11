@@ -1,16 +1,11 @@
-#ifndef AGE_DATA_H 
-  #define AGE_DATA_H 
+#ifndef AGE_H 
+  #define AGE_H 
 
   #define TAILLE_LIGNE 256
   #define AGE_MAX 120          // age maximal accepte
   #define LARGEUR_BARRE 30
   #define MODE_TYPE 1
   #define MODE_GENRE 2
-  
-  #include <string.h>
-  #include <stdio.h>
-  #include <stdlib.h>
-
 
   // liste chainee triee des ages
   typedef struct _Chainon_age{

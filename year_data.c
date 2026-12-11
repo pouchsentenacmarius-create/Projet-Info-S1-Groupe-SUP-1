@@ -1,3 +1,5 @@
+#include <stdio.h>
+#include <stdlib.h>
 #include "year_data.h"
 
 //Creation d'un noeud pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95 et 127-129)
@@ -29,8 +31,8 @@ static ABR* InserNoeud(ABR* pArb, int val){
 
 
 //Fonction de recherche pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95 et 127-129)
-static int EstdansAbr(ABR* pArb, int val){				/*On utilise un ABR dans chaque case du tableau afin de baisser la compléxité de recherche, une liste chainée aurait été plus complexe*/
-    if(pArb == NULL){									/*O(log(n)) en moyenne pour l'ABR et O(n) pour une liste chainée*/
+static int EstdansAbr(ABR* pArb, int val){							/*On utilise un ABR dans chaque case du tableau afin de baisser la compléxité de recherche, une liste chainée aurait été plus complexe*/
+    if(pArb == NULL){												/*O(log(n)) en moyenne pour l'ABR et O(n) pour une liste chainée*/
         return 0;
     }
     else if(pArb->id == val){
@@ -39,14 +41,14 @@ static int EstdansAbr(ABR* pArb, int val){				/*On utilise un ABR dans chaque ca
     else if(pArb->id > val){
         return EstdansAbr(pArb->fg, val);
     }
-    else(pArb->id < val){
+    else if(pArb->id < val){
         return EstdansAbr(pArb->fd, val);
     }
 }
 
 //Fonction de libération de la memoire apres utilisation de l'ABR des ID (Pk un ABR pour les ID? Voir ligne 95 et 127-129)
-static void libererAbr(ABR* pArb){						/*Pour éviter d'utiliser une trop grosse place à cause du tableau qui peut contenir plusieurs centaines de milliers d'ID par année*/
-    if(pArb == NULL){									/*On libère l'espace alloué pour le construire une case a la fois grâce a libererAbr puis le tableau statique a la fin avec free(tabid)*/
+static void libererAbr(ABR* pArb){								/*Pour éviter d'utiliser une trop grosse place à cause du tableau qui peut contenir plusieurs centaines de milliers d'ID par année*/
+    if(pArb == NULL){											/*On libère l'espace alloué pour le construire une case a la fois grâce a libererAbr puis le tableau statique a la fin avec free(tabid)*/
         return;
     }
     libererAbr(pArb->fg);
@@ -57,19 +59,19 @@ static void libererAbr(ABR* pArb){						/*Pour éviter d'utiliser une trop gross
 static void afficher_stats_annee(int tab[LONG][LARG], int annee){
     printf("\n=== Statistiques pour l'annee %d ===\n", annee);
     printf("Nombre total d'accidents : %d\n", tab[annee - 2005][0]);
-    printf("Severite 0 (non renseigné / autre) : %d\n", tab[annee - 2005][1]);
-    printf("Severite 1 (indemne(s))               : %d\n", tab[annee - 2005][2]);
-    printf("Severite 2 (tué(s))                   : %d\n", tab[annee - 2005][3]);
-    printf("Severite 3 (blessé(s) grave)           : %d\n", tab[annee - 2005][4]);
-    printf("Severite 4 (blessé(s) leger)          : %d\n", tab[annee - 2005][5]);
+    printf("Severite 0 (non renseigne / autre) : %d\n", tab[annee - 2005][1]);
+    printf("Severite 1 (indemne)               : %d\n", tab[annee - 2005][2]);
+    printf("Severite 2 (tue)                   : %d\n", tab[annee - 2005][3]);
+    printf("Severite 3 (blesse grave)           : %d\n", tab[annee - 2005][4]);
+    printf("Severite 4 (blesse leger)          : %d\n", tab[annee - 2005][5]);
 }
 
 static void menu(int tab[LONG][LARG]) {
     int choix = 0;
     while (1) {
         printf("\n--- MENU YEAR_DATA (2005 - 2024) ---\n");
-        printf("Entrez une année entre 2005 et 2024 pour consulter les statistiques,\n");
-        printf("ou entrez 0 pour quitter : ");
+        printf("Entrez une annee entre 2005 et 2024 pour consulter les statistiques,\n");
+        printf("ou entrez 0 pour quitter : \n");
 
         if (scanf("%d", &choix) != 1) {
             printf("Saisie invalide. Fin de la consultation.\n");
@@ -82,7 +84,7 @@ static void menu(int tab[LONG][LARG]) {
         }
 
         if (choix < 2005 || choix > 2024) {
-            printf("Année hors plage (2005-2024). Veuillez reessayer.\n");
+            printf("Annee hors plage (2005-2024). Veuillez reessayer.\n");
             continue;
         }
 
@@ -94,12 +96,12 @@ int exec_YEAR_DATA(char* nom_fichier){
 	int tab[LONG][LARG] = {0};
 	ABR** tabid = calloc(LONG, sizeof(ABR*)); /*Je crée un tableau d'ABR pour stocker les ID croisés par année et contrer le problème d'ID qui ne sont pas croissants 1 à 1*/
 	if(tabid == NULL){
-	    printf("Erreur d'allocation du tableau d'ID");
+	    printf("Erreur d'allocation du tableau d'ID\n");
 	    return 1;;
 	}
 	FILE* fichier = fopen(nom_fichier, "r");
 	if(fichier == NULL){
-		printf("Erreur d'ouverture");
+		printf("Erreur d'ouverture\n");
 		free(tabid);
 		return 1;
 	}
@@ -116,7 +118,7 @@ int exec_YEAR_DATA(char* nom_fichier){
 				printf("Erreur d'année");
 				fclose(fichier);
 				for (int a = 0; a < LONG; a++) {
-                liberer_Abr(tabid[a]);
+                libererAbr(tabid[a]);
             	}
             	free(tabid);
             	return 1;

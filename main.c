@@ -1,4 +1,12 @@
-#include "main.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "year_data.h"
+#include "age_data.h"
+#include "data.h"
+#include "CRASH_DATA.h"
+#include "PLACE_DU_MORT.h"
+
 
 
 int main(int argc, char *argv[]){
@@ -26,7 +34,7 @@ int main(int argc, char *argv[]){
 	}
 	else if(strcmp(argv[1], "PLACE_DU_MORT") == 0){
     	_AVL_accident* data_AVL = NULL;
-		data_AVL = RecevoirInfoAccidentDuFicier(argv[2]);			/*Lancement de Age Data si on detecte le mode dans le terminal*/
+		data_AVL = RecevoirInfoAccidentDuFicier(argv[2]);	
     	fonction_PLACE_DU_MORT(data_AVL); 
 	}
 	else{

@@ -47,3 +47,17 @@ year_data.o: year_data.c
 
 age_data.o: age_data.c
 	gcc -c $< -o $@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
