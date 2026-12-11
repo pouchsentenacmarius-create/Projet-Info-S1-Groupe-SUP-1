@@ -17,7 +17,7 @@
 	}ABR;
 
 
-	//Fonction
+	//Fonction d'execution de YEAR DATA
 	int exec_YEAR_DATA(char* nom_fichier);
 
 #endif
