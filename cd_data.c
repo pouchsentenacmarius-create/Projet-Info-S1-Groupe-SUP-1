@@ -1,7 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include "AVL.h"
+#include "data.h"
 
 
 //fonction pour récupérer les informations des accidents d'un fichier vers un AVL acident
