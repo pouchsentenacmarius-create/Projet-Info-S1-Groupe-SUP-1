@@ -13,3 +13,24 @@ Programme en C permettant d'extraire et de consulter des statistiques sur les ac
 Toute fonction ayant la mention "CD" avant son nom signifie qu'elle est rattachée aux programmes CRASH_DATA et PLACE_DU_MORT de Theo.
 Nous avons mis a votre disposition une fichier contenant toutes les fonctions ".h" et ".c" et le makefile permettant d'éxécuter tout le programme.
 Les fonctions pour les autres modes sont seulement en 2 fichier, 1 en ".h" et un en ".c".
+
+## Compilation
+"make"
+Avec tous les fichiers présents dans le dossier mis a disposition
+
+## Éxécution
+./exec <mode> <fichier.csv (de la forme décrite plus tôt)>
+Avec au choix YEAR_DATA, CRASH_DATA, AGE_DATA et PLACE_DU_MORT
+
+## Utilisation des modes
+YEAR_DATA:
+-Séléction d'une année entre 2005 et 2024 en tapant au clavier
+-Pendant l'observation des données d'une année on peut en taper une autre pour observer ses informations
+-Appuyer sur 0 pour fermer le mode
+
+AGE_DATA:
+
+CRASH_DATA:
+
+PLACE_DU_MORT:
+
