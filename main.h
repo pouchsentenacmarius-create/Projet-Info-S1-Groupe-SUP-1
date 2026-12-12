@@ -10,8 +10,8 @@
   #include "age_data.h"
 
   #include "data.h"
-  #include "CRASH_DATA.h"
-  #include "PLACE_DU_MORT.h"
+  #include "crash_data.h"
+  #include "place_du_mort.h"
 
   int main(int argc, char *argv[]);
 
