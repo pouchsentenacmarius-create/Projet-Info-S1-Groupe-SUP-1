@@ -33,8 +33,7 @@ victime.o: victime.c utile.h
 utile.o: utile.c
 	gcc -c $< -o $@
 
-utile.o: utile.c
-	gcc -c $< -o $@
+
 
 
 
