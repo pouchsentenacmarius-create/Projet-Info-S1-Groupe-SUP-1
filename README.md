@@ -11,6 +11,7 @@ Programme en C permettant d'extraire et de consulter des statistiques sur les ac
 - **Données** : un fichier `.csv` utilisant `;` comme séparateur
 
 # Forme du GitHub
+Les modes Year_Data et Age_Data sont compris dans les fichier .h et.c, tous les autres fichiers .h et .c sont utilisés pour Crash_Data et Place_Du_Mort.
 Nous avons mis a votre disposition un fichier ".zip" permettant de télécharger les fichiers du programme dans leur intégralité, makefile compris
 
 # Compilation
