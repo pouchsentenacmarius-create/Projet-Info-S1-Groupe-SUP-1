@@ -11,7 +11,6 @@ Programme en C permettant d'extraire et de consulter des statistiques sur les ac
 - **Données** : un fichier `.csv` utilisant `;` comme séparateur
 
 # Forme du GitHub
-Tous les fichier ayant la mention "cd" précédent leur nom sont des fichiers liés aux Programmes CRASH_DATA et PLACE_DU_MORT de Théo Ruan.
 Nous avons mis a votre disposition un fichier ".zip" permettant de télécharger les fichiers du programme dans leur intégralité, makefile compris
 
 # Compilation
