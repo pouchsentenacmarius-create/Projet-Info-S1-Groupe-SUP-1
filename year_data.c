@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "year_data.h"
 
-//Creation d'un noeud pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95 et 127-129)
+//Creation d'un noeud pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95, 50 et 127-129)
 static ABR* CreaNoeud(int val){
 	ABR* nouv = malloc(sizeof(ABR));
 	nouv->id = val;
@@ -11,7 +11,7 @@ static ABR* CreaNoeud(int val){
 	return nouv;
 }
 
-//Fonction d'insertion pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95 et 127-129)
+//Fonction d'insertion pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95, 50 et 127-129)
 static ABR* InserNoeud(ABR* pArb, int val){
     ABR* tmp = pArb;
 	if(tmp == NULL){
