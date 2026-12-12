@@ -3,7 +3,7 @@
 
   #include <stdio.h>
   #include <stdlib.h>
-  #include "AVL.h"
+  #include "avl.h"
 
   void victimes_compter_copilote_mort(_chainon_victime* victimes ,int* nb_mort_total ,int* nb_copilote_mort);
   void vehicules_compter_copilote_mort(_chainon_vehicule* vehicules ,int* nb_mort_total ,int* nb_copilote_mort);
