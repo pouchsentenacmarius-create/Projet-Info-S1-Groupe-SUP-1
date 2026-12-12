@@ -1,62 +1,121 @@
-#include <stdio.h>
-#include <stdlib.h>
 #include "year_data.h"
 
-//Creation d'un noeud pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95, 50 et 127-129)
-static ABR* CreaNoeud(int val){
-	ABR* nouv = malloc(sizeof(ABR));
-	nouv->id = val;
-	nouv->fg = NULL;
-	nouv->fd = NULL;
-	return nouv;
+static int max_int(int a, int b) {
+    return (a > b) ? a : b;
 }
 
-//Fonction d'insertion pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95, 50 et 127-129)
-static ABR* InserNoeud(ABR* pArb, int val){
-    ABR* tmp = pArb;
-	if(tmp == NULL){
-		return CreaNoeud(val);
-	}
-	else if(tmp->id == val){
-		return pArb;
-	}
-	else if(tmp->id > val){
-		tmp->fg = InserNoeud(tmp->fg, val);
-	}
-	else if(tmp->id < val){
-	    tmp->fd = InserNoeud(tmp->fd, val);
-	}
-	return pArb;
+static int min_int(int a, int b) {
+    return (a < b) ? a : b;
 }
 
-
-//Fonction de recherche pour l'ABR des ID (Pk? un ABR pour les ID? Voir ligne 95 et 127-129)
-static int EstdansAbr(ABR* pArb, int val){							/*On utilise un ABR dans chaque case du tableau afin de baisser la compléxité de recherche, une liste chainée aurait été plus complexe*/
-    if(pArb == NULL){												/*O(log(n)) en moyenne pour l'ABR et O(n) pour une liste chainée*/
-        return 0;
+static AVL_ID* CreaNoeudAVL(unsigned int val) {
+    AVL_ID* nouv = malloc(sizeof(AVL_ID));
+    if (!nouv) {
+        return NULL;
     }
-    else if(pArb->id == val){
-        return 1;
-    }
-    else if(pArb->id > val){
-        return EstdansAbr(pArb->fg, val);
-    }
-    else if(pArb->id < val){
-        return EstdansAbr(pArb->fd, val);
-    }
+    nouv->id = val;
+    nouv->eq = 0;
+    nouv->fg = NULL;
+    nouv->fd = NULL;
+    return nouv;
 }
 
-//Fonction de libération de la memoire apres utilisation de l'ABR des ID (Pk un ABR pour les ID? Voir ligne 95 et 127-129)
-static void libererAbr(ABR* pArb){								/*Pour éviter d'utiliser une trop grosse place à cause du tableau qui peut contenir plusieurs centaines de milliers d'ID par année*/
-    if(pArb == NULL){											/*On libère l'espace alloué pour le construire une case a la fois grâce a libererAbr puis le tableau statique a la fin avec free(tabid)*/
+static AVL_ID* rot_droite(AVL_ID* a) {
+    AVL_ID* p = a->fg;
+    int eq_a = a->eq;
+    int eq_p = p->eq;
+
+    a->fg = p->fd;
+    p->fd = a;
+
+    a->eq = eq_a - min_int(eq_p, 0) + 1;
+    p->eq = max_int(max_int(eq_a + 2, eq_a + eq_p + 2), eq_p + 1);
+    return p;
+}
+
+static AVL_ID* rot_gauche(AVL_ID* a) {
+    AVL_ID* p = a->fd;
+    int eq_a = a->eq;
+    int eq_p = p->eq;
+
+    a->fd = p->fg;
+    p->fg = a;
+
+    a->eq = eq_a - max_int(eq_p, 0) - 1;
+    p->eq = min_int(min_int(eq_a - 2, eq_a + eq_p - 2), eq_p - 1);
+    return p;
+}
+
+static AVL_ID* double_rot_droite(AVL_ID* a) {
+    a->fg = rot_gauche(a->fg);
+    return rot_droite(a);
+}
+
+static AVL_ID* double_rot_gauche(AVL_ID* a) {
+    a->fd = rot_droite(a->fd);
+    return rot_gauche(a);
+}
+
+static AVL_ID* equilibrer_avl(AVL_ID* a) {
+    if (!a) {
+        return NULL;
+    }
+    if (a->eq <= -2) {
+        if (a->fg && a->fg->eq <= 0) {
+            return rot_droite(a);
+        }
+        return double_rot_droite(a);
+    }
+    if (a->eq >= 2) {
+        if (a->fd && a->fd->eq >= 0) {
+            return rot_gauche(a);
+        }
+        return double_rot_gauche(a);
+    }
+    return a;
+}
+
+static AVL_ID* InserNoeudAVL_rec(AVL_ID* pArb, unsigned int val, int* h, int* ajoute) {
+    if (pArb == NULL) {
+        *h = 1;
+        *ajoute = 1;
+        return CreaNoeudAVL(val);
+    }
+    if (val < pArb->id) {
+        pArb->fg = InserNoeudAVL_rec(pArb->fg, val, h, ajoute);
+        *h = -(*h);
+    } else if (val > pArb->id) {
+        pArb->fd = InserNoeudAVL_rec(pArb->fd, val, h, ajoute);
+    } else {
+        *h = 0;
+        *ajoute = 0;
+        return pArb;
+    }
+
+    if (*h != 0) {
+        pArb->eq += *h;
+        pArb = equilibrer_avl(pArb);
+        *h = (pArb->eq != 0);
+    }
+    return pArb;
+}
+
+static AVL_ID* InserNoeudAVL(AVL_ID* pArb, unsigned int val, int* ajoute) {
+    int h = 1;
+    *ajoute = 0;
+    return InserNoeudAVL_rec(pArb, val, &h, ajoute);
+}
+
+static void libererAVL(AVL_ID* pArb) {
+    if (pArb == NULL) {
         return;
     }
-    libererAbr(pArb->fg);
-    libererAbr(pArb->fd);
+    libererAVL(pArb->fg);
+    libererAVL(pArb->fd);
     free(pArb);
 }
 
-static void afficher_stats_annee(int tab[LONG][LARG], int annee){
+static void afficher_stats_annee(int tab[LONG][LARG], int annee) {
     printf("\n=== Statistiques pour l'annee %d ===\n", annee);
     printf("Nombre total d'accidents : %d\n", tab[annee - 2005][0]);
     printf("Severite 0 (non renseigne / autre) : %d\n", tab[annee - 2005][1]);
@@ -92,51 +151,55 @@ static void menu(int tab[LONG][LARG]) {
     }
 }
 
-int exec_YEAR_DATA(char* nom_fichier){				/*Fonction permettant de lancer le mode depuis main.c*/
-	int tab[LONG][LARG] = {0};
-	ABR** tabid = calloc(LONG, sizeof(ABR*)); /*Je crée un tableau d'ABR pour stocker les ID croisés par année et contrer le problème d'ID qui ne sont pas croissants 1 à 1*/
-	if(tabid == NULL){
-	    printf("Erreur d'allocation du tableau d'ID\n");
-	    return 1;;
-	}
-	FILE* fichier = fopen(nom_fichier, "r");
-	if(fichier == NULL){
-		printf("Erreur d'ouverture\n");
-		free(tabid);
-		return 1;
-	}
-	unsigned int id_accident, id_vehicule, localisation;
-	unsigned int type_usagers, genre, annee_naissance;
-	int but, severite;
-	unsigned int annee;
-	
-	fscanf(fichier, "%*[^\n]");		/*Saut de la première ligne du dossier avec l'ordre des infos */
-	
-	while(fscanf(fichier, "%u;%u;%u;%u;%u;%d;%u;%u;%d",				/*Je vérifie toutes le lignes du tableau a la suite pour en récupérer les infos et m'arrété dès qu'une ligne est incomplète(cad à la fin)*/
-		&annee, &id_accident, &id_vehicule, &localisation, &type_usagers, &severite, &genre, &annee_naissance, &but) == 9){
-			if ((annee < 2005) || (annee > 2024)){
-				printf("Erreur d'année");
-				fclose(fichier);
-				for (int a = 0; a < LONG; a++) {					/*Bien que spécifié dans le pdf du projet je libère quand même le tableau des ID*/
-                libererAbr(tabid[a]);
-            	}
-            	free(tabid);
-            	return 1;
-			}
-			if(severite >= 0 && severite <= 4){						/*Je rajoute une sévérité dans la case du tableau correspondante à la sévérité de la ligne du fichier et je la place dans l'&nnée de la ligne du fichier*/ 
-				tab[annee-2005][severite + 1]++;
-			}
-			if(EstdansAbr(tabid[annee - 2005], id_accident) != 1){							/* Si on ne trouve pas l'ID dans le tableau d'ID de l'année correspondante alors on crée son noeud dans l'ABR*/
-			    tabid[annee - 2005] = InserNoeud(tabid[annee - 2005], id_accident);			/*	et on ajoute un accident de plus au tableau statique à l'année correspondante*/
-			    tab[annee-2005][0]++;
-			}
-	}
-	fclose(fichier);
-	for(int a = 0; a < LONG; a++){
-		libererAbr(tabid[a]);
-	}
-	free(tabid);
+int exec_YEAR_DATA(char* nom_fichier) {
+    int tab[LONG][LARG] = {0};
+    AVL_ID** tabid = calloc(LONG, sizeof(AVL_ID*));
+    if (tabid == NULL) {
+        printf("Erreur d'allocation du tableau d'ID\n");
+        return 1;
+    }
 
-	menu(tab);
-	return 0;
+    FILE* fichier = fopen(nom_fichier, "r");
+    if (fichier == NULL) {
+        printf("Erreur d'ouverture\n");
+        free(tabid);
+        return 1;
+    }
+
+    unsigned int id_accident, id_vehicule, localisation;
+    unsigned int type_usagers, genre, annee_naissance;
+    int but, severite;
+    unsigned int annee;
+
+    fscanf(fichier, "%*[^\n]");
+
+    while (fscanf(fichier, "%u;%u;%u;%u;%u;%d;%u;%u;%d",
+        &annee, &id_accident, &id_vehicule, &localisation, &type_usagers, &severite, &genre, &annee_naissance, &but) == 9) {
+        if ((annee < 2005) || (annee > 2024)) {
+            printf("Erreur d'année");
+            fclose(fichier);
+            for (int a = 0; a < LONG; a++) {
+                libererAVL(tabid[a]);
+            }
+            free(tabid);
+            return 1;
+        }
+        if (severite >= 0 && severite <= 4) {
+            tab[annee - 2005][severite + 1]++;
+        }
+        int ajoute = 0;
+        tabid[annee - 2005] = InserNoeudAVL(tabid[annee - 2005], id_accident, &ajoute);
+        if (ajoute) {
+            tab[annee - 2005][0]++;
+        }
+    }
+
+    fclose(fichier);
+    for (int a = 0; a < LONG; a++) {
+        libererAVL(tabid[a]);
+    }
+    free(tabid);
+
+    menu(tab);
+    return 0;
 }
