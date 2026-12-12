@@ -18,7 +18,7 @@ Nous avons mis a votre disposition un fichier ".zip" permettant de télécharger
 "make" avec tous les fichiers contenus dans le fichier mis a disposition. Effectuer la commande dans le même dossier que les fichiers.
 
 # Éxécution
-./exec <mode> <fichier.csv>
+./exec <mode séléctionné> <fichier.csv>
 
 # Utilisation des modes
 **YEAR_DATA:**
