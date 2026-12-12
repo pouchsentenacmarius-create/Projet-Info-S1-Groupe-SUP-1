@@ -92,7 +92,7 @@ static void menu(int tab[LONG][LARG]) {
     }
 }
 
-int exec_YEAR_DATA(char* nom_fichier){
+int exec_YEAR_DATA(char* nom_fichier){				/*Fonction permettant de lancer le mode depuis main.c*/
 	int tab[LONG][LARG] = {0};
 	ABR** tabid = calloc(LONG, sizeof(ABR*)); /*Je crée un tableau d'ABR pour stocker les ID croisés par année et contrer le problème d'ID qui ne sont pas croissants 1 à 1*/
 	if(tabid == NULL){
@@ -110,20 +110,20 @@ int exec_YEAR_DATA(char* nom_fichier){
 	int but, severite;
 	unsigned int annee;
 	
-	fscanf(fichier, "%*[^\n]");
+	fscanf(fichier, "%*[^\n]");		/*Saut de la première ligne du dossier avec l'ordre des infos */
 	
-	while(fscanf(fichier, "%u;%u;%u;%u;%u;%d;%u;%u;%d",
+	while(fscanf(fichier, "%u;%u;%u;%u;%u;%d;%u;%u;%d",				/*Je vérifie toutes le lignes du tableau a la suite pour en récupérer les infos et m'arrété dès qu'une ligne est incomplète(cad à la fin)*/
 		&annee, &id_accident, &id_vehicule, &localisation, &type_usagers, &severite, &genre, &annee_naissance, &but) == 9){
 			if ((annee < 2005) || (annee > 2024)){
 				printf("Erreur d'année");
 				fclose(fichier);
-				for (int a = 0; a < LONG; a++) {
+				for (int a = 0; a < LONG; a++) {					/*Bien que spécifié dans le pdf du projet je libère quand même le tableau des ID*/
                 libererAbr(tabid[a]);
             	}
             	free(tabid);
             	return 1;
 			}
-			if(severite >= 0 && severite <= 4){
+			if(severite >= 0 && severite <= 4){						/*Je rajoute une sévérité dans la case du tableau correspondante à la sévérité de la ligne du fichier et je la place dans l'&nnée de la ligne du fichier*/ 
 				tab[annee-2005][severite + 1]++;
 			}
 			if(EstdansAbr(tabid[annee - 2005], id_accident) != 1){							/* Si on ne trouve pas l'ID dans le tableau d'ID de l'année correspondante alors on crée son noeud dans l'ABR*/
