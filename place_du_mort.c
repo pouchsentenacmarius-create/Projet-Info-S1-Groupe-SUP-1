@@ -53,7 +53,7 @@ void AVL_compter_copilote_mort(_AVL_accident* a ,int* nb_mort_total ,int* nb_cop
         printf("le nombre de passager avant mort total par rapport au nombre de victime mort total est de %.2f%%\n",pourcentage);
     }
     else{
-        printf("le nombre de passager avant mort total par rapport au nombre de victime mort total est de 0.00%\n");    
+        printf("le nombre de passager avant mort total par rapport au nombre de victime mort total est de 0.00%%\n");    
     }
     printf("pour:\n");
     printf("    - nombre de passager avant mort total : %d\n",nb_copilote_mort);
