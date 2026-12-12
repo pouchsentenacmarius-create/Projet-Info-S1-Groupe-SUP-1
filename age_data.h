@@ -1,6 +1,9 @@
 #ifndef AGE_DATA_H 
   #define AGE_DATA_H 
 
+  #include <stdio.h>
+  #include <stdlib.h>
+
   #define TAILLE_LIGNE 256
   #define AGE_MAX 120          // age maximal accepte
   #define LARGEUR_BARRE 30
