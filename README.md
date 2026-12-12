@@ -29,7 +29,7 @@ Nous avons mis a votre disposition un fichier ".zip" permettant de télécharger
 **AGE_DATA:**
 
 **CRASH_DATA:**
-- Entrer une année à 4 chiffres puis entrer l'ID de l'accident (par exemple: année:2006, l'ID de l'accident:10 ou 000010 )
+- Entrer une année non nul jusqu'à 4 chiffres au maximum puis entrer l'ID de l'accident (par exemple: année:2006, l'ID de l'accident:10 ou 000010 )
 - Après la saisi de l'année et l'ID de l'accident recherché si l'accident recherché existe le programme afficherai les information sur 
   l'accident, les véhicule et les victimes impliqué
 - Pour quitter le programme ,entrer 0 quand le programme demande l'année
