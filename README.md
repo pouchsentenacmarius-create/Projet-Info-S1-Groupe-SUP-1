@@ -32,7 +32,7 @@ Nous avons mis a votre disposition un fichier ".zip" permettant de télécharger
 - Entrer une année à 4 chiffres puis entrer l'ID de l'accident (par exemple: année:2006, l'ID de l'accident:10 ou 000010 )
 - Après la saisi de l'année et l'ID de l'accident recherché si l'accident recherché existe le programme afficherai les information sur 
   l'accident, les véhicule et les victimes impliqué
-- le programme bouclera et redemandera une année et un ID de l'accident pour commencer une autre recherche
+- Pour quitter le programme ,entrer 0 quand le programme demande l'année
   
 **PLACE_DU_MORT**
 - Apres l'exécution, le programme affichera le nombre de personne mort et le nombre de passager à l'avant qui sont mort d'un véhicule
