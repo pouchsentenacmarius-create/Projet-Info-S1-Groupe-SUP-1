@@ -265,16 +265,5 @@ void age_menu(_chainon_age* ages){
 		age_afficher(ages, mode, filtre_type, filtre_genre, pas);
 	}
 }
-
-/*
-int main(int argc, char** argv){
-	if(argc!=2){
-		printf("Usage : %s <fichier.csv>\n", argv[0]);
-		return 1;
-	}
-	_chainon_age* ages=age_charger_fichier(argv[1]);
-	age_menu(ages);
-	ages=age_liberer(ages);
-	return 0;
 }
 */
