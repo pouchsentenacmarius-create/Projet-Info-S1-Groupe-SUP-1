@@ -16,7 +16,7 @@
      	int e = 0;
      	
      	while(!e){
-     		printf("Veuillez entrez l'année de l'accident\n");
+     		printf("Veuillez entrez l'année de l'accident (Entrer 0 en tant qu'année pour quitter le mode)\n");
      		
      		e = scanf(" %4s",temp_year);
      		//printf("e==%d ,temp_year==%s\n",e,temp_year);
@@ -25,6 +25,11 @@
      			printf("erreur ,veuillez recommencez\n");
      		}
      	}
+		
+		if(atoi(temp_year) == 0){//quitter le mode si l'année est 0
+			return;	
+		}
+		
      	temp_year[4] = '\0';
      	flush_scanf();
      	e = 0;
