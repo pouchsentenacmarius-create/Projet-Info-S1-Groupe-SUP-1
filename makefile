@@ -1,6 +1,6 @@
 
-all exec: place_du_mort.o crash_data.o affichage.o data.o avl.o cle_fonction.o accident.o vehicule.o victime.o utile.o year_data.o main.o age_data.o
-	gcc $^ -o exec
+all crashTech: place_du_mort.o crash_data.o affichage.o data.o avl.o cle_fonction.o accident.o vehicule.o victime.o utile.o year_data.o main.o age_data.o
+	gcc $^ -o crashTech
 
 
 place_du_mort.o: place_du_mort.c avl.h
