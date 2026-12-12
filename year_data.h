@@ -9,12 +9,13 @@
 	#define LONG 20
 	#define LARG 6
 
-	//Structure des ABR
-	typedef struct abr{
-		unsigned int id;
-		struct abr* fg;
-		struct abr* fd;
-	}ABR;
+	// Structure d'arbre AVL pour stocker les identifiants d'accidents
+	typedef struct avl_id {
+	    unsigned int id;
+	    int eq;
+	    struct avl_id* fg;
+	    struct avl_id* fd;
+	} AVL_ID;
 
 
 	//Fonction d'execution de YEAR DATA
