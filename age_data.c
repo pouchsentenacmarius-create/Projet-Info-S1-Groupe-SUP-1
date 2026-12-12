@@ -265,5 +265,3 @@ void age_menu(_chainon_age* ages){
 		age_afficher(ages, mode, filtre_type, filtre_genre, pas);
 	}
 }
-}
-*/
