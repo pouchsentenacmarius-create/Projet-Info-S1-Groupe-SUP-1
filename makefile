@@ -44,7 +44,7 @@ age_data.o: age_data.c
 	gcc -c $< -o $@
 
 clean:
-	rm -f *.o crashTech
+	rm -f *.o crashTech exec
 
 
 
