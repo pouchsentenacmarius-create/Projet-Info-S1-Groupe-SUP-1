@@ -15,7 +15,7 @@ int main(int argc, char *argv[]){
 		exec_YEAR_DATA(argv[2]);									/*Lancement de Year Data si on detecte le mode dans le terminal*/
 	}
 	else if(strcmp(argv[1], "AGE_DATA") == 0){
-		_chainon_age* ages=age_charger_fichier(argv[2]);
+		_chainon_age* ages=age_charger_fichier(argv[2]);			/*Lancement de Age_Data si on detecte le mode dans le terminal*/
 		age_menu(ages);
 		ages=age_liberer(ages);
 	}
@@ -27,7 +27,7 @@ int main(int argc, char *argv[]){
 	}
 	else if(strcmp(argv[1], "PLACE_DU_MORT") == 0){
     	_AVL_accident* data_AVL = NULL;
-		data_AVL = RecevoirInfoAccidentDuFicier(argv[2]);	
+		data_AVL = RecevoirInfoAccidentDuFicier(argv[2]);				/*Lancement de Place_du_mort si on le detecte dans le terminal*/
     	fonction_PLACE_DU_MORT(data_AVL); 
 	}
 	else{
