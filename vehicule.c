@@ -1,16 +1,5 @@
 #include "vehicule.h"
 
-//declaration de la structure pour la liste chainé de structure vehicule
-  typedef struct _Chainon_vehicule{  // 2*8 + 4 + 1= 21 octets
-  	struct _Chainon_vehicule* p_suivant;
-  	
-  	//donnée du vehicule
-  	_chainon_victime* victimes;
-  	int vehicule_id;
-  	char purpose;
-  	
-  }_chainon_vehicule;
-
 
 int verif_param_vehicule(int vehicule_id ,char purpose){
 	int e = 0;
