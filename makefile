@@ -1,21 +1,21 @@
 
-all exec: PLACE_DU_MORT.o CRASH_DATA.o affichage.o data.o AVL.o cle_fonction.o accident.o vehicule.o victime.o utile.o year_data.o main.o age_data.o
+all exec: place_du_mort.o crash_data.o affichage.o data.o avl.o cle_fonction.o accident.o vehicule.o victime.o utile.o year_data.o main.o age_data.o
 	gcc $^ -o exec
 
 
-PLACE_DU_MORT.o: PLACE_DU_MORT.c AVL.h
+place_du_mort.o: place_du_mort.c avl.h
 	gcc -c $< -o $@
 
-CRASH_DATA.o: CRASH_DATA.c AVL.h
+crash_data.o: crash_data.c avl.h
 	gcc -c $< -o $@
 
-affichage.o: affichage.c AVL.h
+affichage.o: affichage.c avl.h
 	gcc -c $< -o $@
 
-data.o: data.c AVL.h
+data.o: data.c avl.h
 	gcc -c $< -o $@
 
-AVL.o: AVL.c accident.h cle_fonction.h
+avl.o: avl.c accident.h cle_fonction.h
 	gcc -c $< -o $@
 
 cle_fonction.o: cle_fonction.c 
@@ -33,11 +33,7 @@ victime.o: victime.c utile.h
 utile.o: utile.c
 	gcc -c $< -o $@
 
-
-
-
-
-main.o: main.c year_data.h age_data.h data.h CRASH_DATA.h PLACE_DU_MORT.h
+main.o: main.c year_data.h age_data.h data.h crash_data.h place_du_mort.h
 	gcc -c $< -o $@
 
 year_data.o: year_data.c
