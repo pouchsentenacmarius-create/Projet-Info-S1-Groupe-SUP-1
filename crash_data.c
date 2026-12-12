@@ -24,14 +24,14 @@
      			flush_scanf();
      			printf("erreur ,veuillez recommencez\n");
      		}
-     	}
-		
+     	}	
+     	temp_year[4] = '\0';
+     	flush_scanf();
+
 		if(atoi(temp_year) == 0){//quitter le mode si l'année est 0
 			return;	
 		}
 		
-     	temp_year[4] = '\0';
-     	flush_scanf();
      	e = 0;
      	while(!e){
      		printf("Veuillez entrez l'id de l'accident\n");
